@@ -1,0 +1,41 @@
+import React, { useState } from "react";
+
+const Counter = () => {
+  const [count, setCount] = useState(0);
+
+  const increment = () => setCount(prev => prev + 1);
+  const decrement = () => setCount(prev => prev - 1);
+  const reset = () => setCount(0);
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 text-gray-800">
+      <div className="bg-white shadow-lg rounded-2xl p-8 text-center">
+        <h1 className="text-3xl font-semibold mb-4">Counter App</h1>
+        <p className="text-5xl font-bold mb-6">{count}</p>
+
+        <div className="flex gap-4">
+          <button
+            onClick={decrement}
+            className="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all"
+          >
+            Decrement
+          </button>
+          <button
+            onClick={reset}
+            className="px-4 py-2 bg-gray-400 text-white rounded-xl hover:bg-gray-500 transition-all"
+          >
+            Reset
+          </button>
+          <button
+            onClick={increment}
+            className="px-4 py-2 bg-green-500 text-white rounded-xl hover:bg-green-600 transition-all"
+          >
+            Increment
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Counter;
